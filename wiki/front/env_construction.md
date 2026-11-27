@@ -1,36 +1,12 @@
 # フロントコース環境構築
 
 フロントコースを受講するために必要な環境構築を行なっていきます。  
+ご自身のOSに合わせて、該当する手順を進めてください。
 
-## GitHubの改行コード設定（Windowsの方）
-
-Macの方は改行コードの設定は不要になるのでツールのインストールに進んでください。
-
-改行コードについて少しだけ説明すると、Macは改行コードがLF、WindowsはCRLFになっています。  
-GitHub上では改行コードがLFで管理されているため、Windowsの方がGitHubからソースコードを取得すると改行コードが自動的にCRLFに変換されてしまいます。
-
-すると、「改行コードはLFを使ってください」というエラーが発生してしまうため、改行コードをLFのまま取得するように設定を変更していきます。
-
-ターミナルを開いて下記のコマンドを実行してください。
-
-```sh
-git config --global core.autocrlf input
-```
-
-次に下記のコマンドを実行し`core.autocrlf=input`という記述が表示されれば問題ありません。
-
-```sh
-git config --global --list
-```
-
-## ツールのインストール
-
-下記をインストールしていきます。
-
-- Homebrew(Macの方のみ)
+## Macの方
 
 ### Homebrew
-※Windowsの方はHomebrewの設定は飛ばして、Voltaの設定に進んでください。  
+
 HomebrewとはMacのためのパッケージ管理システムです。  
 パッケージ管理システムとは、パッケージを一元管理し、管理を自動化するシステムのことを指します。
 
@@ -57,6 +33,7 @@ Homebrew/homebrew-core (git revision d1409ew; last commit 2022-08-22)
 ```
 
 #### 「zsh: command not found: brew」が表示される場合
+
 こちらのメッセージが表示された方は、追加で設定が必要なので下記コマンドを実行してください。  
 ※下記コマンドの「ユーザー名」の部分には自分のPCのユーザー名を入れてください。
 
@@ -72,4 +49,25 @@ brew -v
 
 Homebrew 3.5.9
 Homebrew/homebrew-core (git revision d1409ew; last commit 2022-08-22)
+```
+
+## Windowsの方
+
+### GitHubの改行コード設定
+
+改行コードについて少しだけ説明すると、Macは改行コードがLF、WindowsはCRLFになっています。  
+GitHub上では改行コードがLFで管理されているため、Windowsの方がGitHubからソースコードを取得すると改行コードが自動的にCRLFに変換されてしまいます。
+
+すると、「改行コードはLFを使ってください」というエラーが発生してしまうため、改行コードをLFのまま取得するように設定を変更していきます。
+
+ターミナルを開いて下記のコマンドを実行してください。
+
+```sh
+git config --global core.autocrlf input
+```
+
+次に下記のコマンドを実行し`core.autocrlf=input`という記述が表示されれば問題ありません。
+
+```sh
+git config --global --list
 ```
